@@ -25,7 +25,7 @@ const color: Record<Line["kind"], string> = {
 
 export function AgentTerminal({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-line-2 bg-[#0d0506] shadow-2xl shadow-black/60">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-line-2 bg-[#0b0b0b] shadow-2xl shadow-black/60">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-ember/25 blur-[90px]"

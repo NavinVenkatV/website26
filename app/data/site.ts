@@ -171,7 +171,7 @@ export const projects: Project[] = [
     slug: "hexavia",
     name: "Pépite · Hexavia",
     latest: true,
-    accent: "#e8a04a",
+    accent: "#ff2a4f",
     image: "/hexavia.png",
     tagline: {
       en: "AI-assisted idea triage for an innovation challenge, built for INSKIP",
@@ -227,7 +227,7 @@ export const projects: Project[] = [
   {
     slug: "reduck",
     name: "Reduck",
-    accent: "#d7263d",
+    accent: "#ff2bd6",
     tagline: {
       en: "MCP agent integration with live browser control",
       fr: "Intégration d’agent via MCP avec contrôle de navigateur en direct",
@@ -279,7 +279,7 @@ export const projects: Project[] = [
   {
     slug: "clairo",
     name: "Clairo",
-    accent: "#f06a7a",
+    accent: "#9b5cff",
     image: "/clairo.png",
     tagline: { en: "AI document intelligence platform", fr: "Plateforme d’intelligence documentaire par IA" },
     category: { en: "RAG · LLM Evaluation", fr: "RAG · Évaluation de LLM" },
@@ -321,7 +321,7 @@ export const projects: Project[] = [
   {
     slug: "exa",
     name: "Exa",
-    accent: "#ff8a65",
+    accent: "#ff6a3d",
     image: "/exaai.png",
     tagline: { en: "AI-powered search engine", fr: "Moteur de recherche propulsé par l’IA" },
     category: { en: "LLM · Search", fr: "LLM · Recherche" },
@@ -359,7 +359,7 @@ export const projects: Project[] = [
   {
     slug: "codeit",
     name: "CodeIt",
-    accent: "#e05a9b",
+    accent: "#ff2a4f",
     image: "/codeit.png",
     tagline: { en: "Real-time collaborative code editor", fr: "Éditeur de code collaboratif en temps réel" },
     category: { en: "Realtime · Full-stack", fr: "Temps réel · Full-stack" },
@@ -397,7 +397,7 @@ export const projects: Project[] = [
   {
     slug: "pingme",
     name: "PingMe",
-    accent: "#f2c1b6",
+    accent: "#ff2bd6",
     image: "/pingme.png",
     tagline: { en: "Uptime monitoring SaaS", fr: "SaaS de surveillance de disponibilité" },
     category: { en: "SaaS · Infrastructure", fr: "SaaS · Infrastructure" },

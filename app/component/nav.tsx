@@ -52,13 +52,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
             locale === l ? "text-ink" : "text-mute hover:text-paper"
           }`}
         >
-          {locale === l && (
-            <motion.span
-              layoutId="lang-pill"
-              className="absolute inset-0 -z-10 rounded-full bg-paper"
-              transition={{ type: "spring", stiffness: 500, damping: 38 }}
-            />
-          )}
+          {locale === l && <span aria-hidden className="absolute inset-0 -z-10 rounded-full bg-paper" />}
           {l}
         </button>
       ))}
@@ -163,11 +157,11 @@ export function Nav() {
                   className="border-b border-line py-3"
                 >
                   {"raw" in it ? (
-                    <a href={it.href} onClick={() => setOpen(false)} className="font-serif text-5xl">
+                    <a href={it.href} onClick={() => setOpen(false)} className="font-serif text-3xl">
                       {it.label}
                     </a>
                   ) : (
-                    <Link href={it.href} onClick={() => setOpen(false)} className="font-serif text-5xl">
+                    <Link href={it.href} onClick={() => setOpen(false)} className="font-serif text-3xl">
                       {it.label}
                     </Link>
                   )}

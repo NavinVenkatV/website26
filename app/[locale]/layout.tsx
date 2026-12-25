@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Geist, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,12 +8,13 @@ import { Nav } from "../component/nav";
 import { Footer } from "../component/footer";
 import { IntroLoader } from "../component/intro-loader";
 import { SmoothScroll } from "../component/smooth-scroll";
+import { Cursor } from "../component/cursor";
 import "../globals.css";         
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// Display face: same geometric sans, set light and tight (see .font-serif in globals.css)
-const instrument = Geist({ variable: "--font-instrument", subsets: ["latin"] });
+const geistMono = IBM_Plex_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"] });
+// Display face: Anton, tall condensed poster type (see .font-serif in globals.css)
+const instrument = Anton({ variable: "--font-instrument", subsets: ["latin"], weight: "400" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -51,7 +52,10 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <IntroLoader />
           <SmoothScroll />
+          <Cursor />
           <div className="grain" aria-hidden />
+          <div className="film-vignette" aria-hidden />
+          <div className="scanlines" aria-hidden />
           <Nav />
           {children}
           <Footer />

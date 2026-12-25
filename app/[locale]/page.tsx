@@ -7,23 +7,30 @@ import {
   education,
   experience,
   learning,
-  links,
   pick,
   profile,
   projects,
   skillGroups,
 } from "../data/site";
-import { Reveal, RiseText } from "../component/reveal";
+import { Reveal } from "../component/reveal";
+import { Name3D } from "../component/name-3d";
+import { HeroCanvas } from "../component/hero-canvas";
+import { HeroStage } from "../component/hero-stage";
+import { DateStamp } from "../component/date-stamp";
+import { Tilt } from "../component/tilt";
 import { ProjectCard } from "../component/project-card";
 import { ProjectVisual } from "../component/project-visual";
 
 function SectionHead({ index, label, title }: { index: string; label: string; title: string }) {
   return (
-    <Reveal className="mb-14 grid gap-4 border-t border-line pt-6 sm:grid-cols-[180px_1fr] sm:gap-10">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-mute">
-        <span className="text-ember">{index}</span> · {label}
-      </p>
-      <h2 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">{title}</h2>
+    <Reveal className="mb-16 border-t border-line pt-6">
+      <div className="flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-mute">
+        <span>{label}</span>
+        <span>({index})</span>
+      </div>
+      <h2 className="mt-8 font-serif text-[14vw] uppercase leading-[0.88] [overflow-wrap:anywhere] sm:text-8xl lg:text-9xl">
+        {title}
+      </h2>
     </Reveal>
   );
 }
@@ -41,60 +48,54 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <main id="top" className="relative">
       {/* ============================ HERO ============================ */}
-      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-10 pt-28 sm:px-8">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-ember/25 blur-[140px]" />
-          <div className="absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#6b0a16]/30 blur-[140px]" />
-          <div
-            className="absolute inset-0 opacity-[0.35]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgb(243 231 229 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(243 231 229 / 0.05) 1px, transparent 1px)",
-              backgroundSize: "88px 88px",
-              maskImage: "radial-gradient(ellipse at 30% 40%, black 10%, transparent 70%)",
-            }}
-          />
+      <HeroStage>
+        <div className="relative flex h-full flex-col px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
+        {/* Real-time 3D chrome sculpture, reflecting neon */}
+        <HeroCanvas className="absolute inset-0" />
+        {/* Light rain + VHS date stamp */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="rain" />
         </div>
+        <div className="date-stamp pointer-events-none absolute bottom-6 right-6 text-right font-mono text-lg sm:bottom-8 sm:right-10 sm:text-xl">
+          <p className="text-sm">PLAY ▶</p>
+          <DateStamp />
+        </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink"
+        />
 
-        <div className="relative mx-auto w-full max-w-7xl">
-          <Reveal y={10} className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col">
+          <Reveal y={10} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-mute">
             <span>{t("Hero.eyebrow")}</span>
-            <span className="hidden h-px w-10 bg-line-2 sm:block" />
             <span>{pick(profile.role, locale)}</span>
-            <span className="hidden h-px w-10 bg-line-2 sm:block" />
             <span>{profile.location}</span>
           </Reveal>
 
-          <h1 className="font-serif text-[23vw] leading-[0.82] tracking-[-0.03em] sm:text-[19vw] lg:text-[15.5rem]">
-            <RiseText text={profile.firstName} className="block" />
-            <span className="block pl-[8vw] text-paper/50 lg:pl-40">
-              <RiseText text={profile.lastName} delay={0.15} />
-              <span className="text-ember">.</span>
-            </span>
-          </h1>
+          <div className="flex flex-1 items-center py-10">
+            <Name3D first={profile.firstName} last={profile.lastName} still />
+          </div>
 
-          <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-            <Reveal delay={0.5}>
-              <p className="max-w-2xl text-2xl leading-snug text-paper/90 sm:text-3xl">
-                {pick(profile.headline, locale)}
-              </p>
+          <div className="grid gap-8 border-t border-line pt-6 md:grid-cols-[1.3fr_1fr] md:items-end">
+            <Reveal delay={0.15}>
+              <p className="max-w-xl text-xl leading-snug text-paper/90 sm:text-2xl">{pick(profile.headline, locale)}</p>
             </Reveal>
-            <Reveal delay={0.65} className="flex flex-col gap-5 md:items-end">
-              <span className="inline-flex items-center gap-3 rounded-full border border-line-2 bg-ink-2/80 px-4 py-2 text-sm text-paper/90">
-                <span className="pulse-dot relative h-2 w-2 rounded-full bg-paper" />
+            <Reveal delay={0.25} className="flex flex-col gap-5 md:items-end">
+              <span className="inline-flex items-center gap-3 rounded-full border border-line-2 bg-ink/60 px-4 py-2 text-sm text-paper/90">
+                <span className="pulse-dot relative h-2 w-2 rounded-full bg-ember" />
                 {pick(profile.status, locale)}
               </span>
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/projects"
+                <a
+                  href="#work"
                   className="group inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-medium text-ink transition-transform hover:scale-[1.03]"
                 >
                   {t("Hero.seeWork")}
                   <FiArrowUpRight className="transition-transform group-hover:rotate-45" />
-                </Link>
+                </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-line-2 px-6 py-3 text-sm transition-colors hover:border-paper/40"
+                  className="inline-flex items-center gap-2 rounded-full border border-line-2 px-6 py-3 text-sm transition-colors hover:bg-paper hover:text-ink"
                 >
                   {t("Hero.contact")}
                 </a>
@@ -102,40 +103,82 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Reveal>
           </div>
 
-          <div className="mt-16 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+          <div className="mt-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-dim">
             <FiArrowDownRight className="animate-bounce" />
             {t("Hero.scroll")}
           </div>
         </div>
-      </section>
+        </div>
+      </HeroStage>
 
       {/* ========================== MARQUEE ========================== */}
-      <div className="relative overflow-hidden py-10">
-        <div className="marquee soft-rule overflow-hidden py-6 text-paper sm:py-8">
-          <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-serif text-4xl sm:text-6xl">
+      <div className="relative overflow-hidden border-y border-line py-8">
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap font-serif text-6xl uppercase sm:text-9xl">
             {[...headlineWords, ...headlineWords].map((s, i) => (
               <span key={i} className="flex items-center gap-10">
-                {s}
-                <span className="text-xl text-ember sm:text-2xl">✦</span>
+                <span className={i % 2 ? "text-outline" : ""}>{s}</span>
+                <span className="text-3xl text-mute sm:text-4xl">✦</span>
               </span>
             ))}
           </div>
         </div>
-        <div className="marquee soft-rule mt-6 overflow-hidden py-4">
-          <div className="marquee-track marquee-reverse flex w-max gap-10 whitespace-nowrap font-mono text-sm uppercase tracking-[0.2em] text-mute sm:text-base">
+        <div className="marquee mt-6 overflow-hidden">
+          <div className="marquee-track marquee-reverse flex w-max gap-10 whitespace-nowrap font-mono text-sm uppercase tracking-[0.25em] text-mute">
             {[...allSkills, ...allSkills].map((s, i) => (
               <span key={i} className="flex items-center gap-10">
                 {s}
-                <span className="text-ember">/</span>
+                <span className="text-dim">/</span>
               </span>
             ))}
           </div>
         </div>
       </div>
 
+      {/* ============================ ABOUT (paper) ============================ */}
+      <section id="about" className="theme-light scroll-mt-16 px-5 py-28 sm:px-8 sm:py-36">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex items-baseline justify-between border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-mute">
+            <span>{t("About.label")}</span>
+            <span>(00)</span>
+          </div>
+          <Reveal>
+            <p className="mt-10 max-w-6xl font-serif text-4xl uppercase leading-[0.98] tracking-[0.01em] sm:text-6xl lg:text-7xl">
+              {pick(profile.about, locale)[0]}
+            </p>
+          </Reveal>
+          <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+            <Reveal className="space-y-6 text-lg leading-relaxed text-mute">
+              {pick(profile.about, locale)
+                .slice(1)
+                .map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+            </Reveal>
+            <Reveal delay={0.1}>
+              <dl className="grid border-t border-line sm:grid-cols-2">
+                {profile.facts.map((f) => (
+                  <div key={f.k.en} className="border-b border-line py-5 sm:odd:pr-6">
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">{pick(f.k, locale)}</dt>
+                    <dd className="mt-2 text-lg">{pick(f.v, locale)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {allSkills.map((skill) => (
+                  <li key={skill} className="rounded-full border border-line-2 px-3 py-1 font-mono text-xs">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* ======================= LATEST PROJECT ======================= */}
-        <section className="pt-32">
+        <section id="work" className="scroll-mt-24 pt-32">
           <SectionHead index="01" label={t("Latest.label")} title={latest.name} />
           <Reveal>
             <Link
@@ -148,16 +191,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <span className="h-1.5 w-1.5 rounded-full bg-ember" />
                     {t("Projects.latest")} · {pick(latest.category, locale)}
                   </span>
-                  <h3 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">
+                  <h3 className="mt-4 font-serif text-2xl leading-snug sm:text-3xl">
                     {pick(latest.tagline, locale)}
                   </h3>
-                  <p className="mt-6 max-w-lg text-lg leading-relaxed text-mute">{pick(latest.summary, locale)}</p>
+                  <p className="mt-4 max-w-lg text-base leading-relaxed text-mute">{pick(latest.summary, locale)}</p>
                 </div>
                 <div>
                   <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6">
                     {latest.metrics.map((m) => (
                       <div key={m.value}>
-                        <dt className="font-serif text-3xl sm:text-4xl">{m.value}</dt>
+                        <dt className="font-serif text-2xl">{m.value}</dt>
                         <dd className="mt-1 text-xs leading-snug text-mute">{pick(m.label, locale)}</dd>
                       </div>
                     ))}
@@ -168,20 +211,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </span>
                 </div>
               </div>
-              <div className="min-h-[320px]">
-                <ProjectVisual project={latest} />
-              </div>
+              <Tilt className="min-h-[320px]" max={6}>
+                <div className="h-[320px] sm:h-[420px]">
+                  <ProjectVisual project={latest} />
+                </div>
+              </Tilt>
             </Link>
           </Reveal>
         </section>
 
         {/* ======================== SELECTED WORK ======================= */}
-        <section className="pt-32">
+        <section className="pt-24">
           <SectionHead index="02" label={t("Work.label")} title={t("Work.title")} />
           <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
             {rest.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 2) * 0.1} className={i % 2 === 1 ? "md:mt-24" : ""}>
-                <ProjectCard project={p} index={i + 1} />
+                <Tilt>
+                  <ProjectCard project={p} index={i + 1} />
+                </Tilt>
               </Reveal>
             ))}
           </div>
@@ -197,61 +244,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </Reveal>
         </section>
 
-        {/* ============================ ABOUT =========================== */}
-        <section id="about" className="scroll-mt-24 pt-32">
-          <SectionHead index="03" label={t("About.label")} title={t("About.title")} />
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
-            <Reveal>
-              <figure className="relative">
-                <div className="glow-frame relative aspect-[4/5] overflow-hidden rounded-3xl">
-                  <Image
-                    src={profile.portrait}
-                    alt="Abstract illustration of an AI agent connected to tools, browser, RAG and MCP"
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1024px) 380px, 100vw"
-                    className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-                  />
-                </div>
-                <figcaption className="mt-4 flex justify-between font-mono text-[11px] uppercase tracking-wider text-dim">
-                  <span>{profile.fullName}</span>
-                  <span>{profile.location}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-            <div>
-              <div className="space-y-6 text-xl leading-relaxed text-paper/85 sm:text-2xl">
-                {pick(profile.about, locale).map((para, i) => (
-                  <Reveal key={i} delay={i * 0.05}>
-                    <p className={i === 0 ? "font-serif text-3xl leading-snug text-paper sm:text-4xl" : ""}>
-                      {para}
-                    </p>
-                  </Reveal>
-                ))}
-              </div>
-              <Reveal className="mt-12">
-                <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-                  {profile.facts.map((f) => (
-                    <div key={f.k.en} className="bg-ink p-5">
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-dim">{pick(f.k, locale)}</dt>
-                      <dd className="mt-2 text-paper">{pick(f.v, locale)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
         {/* ========================= EXPERIENCE ========================= */}
-        <section id="experience" className="scroll-mt-24 pt-32">
-          <SectionHead index="04" label={t("Experience.label")} title={t("Experience.title")} />
+        <section id="experience" className="scroll-mt-24 pt-24">
+          <SectionHead index="03" label={t("Experience.label")} title={t("Experience.title")} />
           {experience.map((job) => (
             <Reveal key={job.company} className="grid gap-8 lg:grid-cols-[180px_1fr] lg:gap-10">
               <p className="font-mono text-xs uppercase tracking-wider text-mute">{pick(job.period, locale)}</p>
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-4xl sm:text-5xl">
+                  <h3 className="font-serif text-2xl sm:text-3xl">
                     <a
                       href={job.href}
                       target="_blank"
@@ -266,7 +267,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </div>
                 <ul className="mt-8 divide-y divide-line border-y border-line">
                   {pick(job.points, locale).map((pt, i) => (
-                    <li key={i} className="grid grid-cols-[40px_1fr] gap-2 py-5 text-lg leading-relaxed text-paper/85">
+                    <li key={i} className="grid grid-cols-[40px_1fr] gap-2 py-4 text-base leading-relaxed text-paper/85">
                       <span className="pt-1 font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
                       {pt}
                     </li>
@@ -284,29 +285,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </section>
 
-        {/* =========================== SKILLS =========================== */}
-        <section className="pt-32">
-          <SectionHead index="05" label={t("Skills.label")} title={t("Skills.title")} />
-          <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {skillGroups.map((g, i) => (
-              <Reveal key={g.title.en} delay={i * 0.06} className="bg-ink p-6 sm:p-8">
-                <p className="font-mono text-[11px] text-ember">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 font-serif text-3xl">{pick(g.title, locale)}</h3>
-                <ul className="mt-6 space-y-2 text-mute">
-                  {g.items.map((s) => (
-                    <li key={s} className="transition-colors hover:text-paper">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
         {/* ========================== EDUCATION ========================= */}
-        <section className="pt-32">
-          <SectionHead index="06" label={t("Education.label")} title={t("Education.title")} />
+        <section className="pt-24">
+          <SectionHead index="04" label={t("Education.label")} title={t("Education.title")} />
           {education.map((e) => (
             <Reveal
               key={e.school}
@@ -316,7 +297,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <Image src={e.logo} alt={e.school} fill sizes="96px" className="object-contain p-2" />
               </div>
               <div className="flex-1">
-                <h3 className="font-serif text-3xl sm:text-4xl">{pick(e.degree, locale)}</h3>
+                <h3 className="font-serif text-2xl">{pick(e.degree, locale)}</h3>
                 <p className="mt-1 text-mute">
                   {e.school} · {e.schoolLong}
                 </p>
@@ -331,7 +312,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* =========================== READINGS ========================= */}
         <section id="readings" className="scroll-mt-24 pt-32">
-          <SectionHead index="07" label={t("Readings.label")} title={t("Readings.title")} />
+          <SectionHead index="05" label={t("Readings.label")} title={t("Readings.title")} />
           <Reveal className="grid gap-10 rounded-3xl border border-line bg-ink-2/50 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <div className="flex flex-col justify-between gap-10">
               <div>
@@ -339,7 +320,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <span className="h-1.5 w-1.5 rounded-full bg-ember" />
                   {t("Readings.now")} · {learning.school} {learning.code}
                 </span>
-                <h3 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">{learning.name}</h3>
+                <h3 className="mt-4 font-serif text-2xl leading-snug sm:text-3xl">{learning.name}</h3>
                 <p className="mt-4 max-w-md leading-relaxed text-mute">{pick(learning.about, locale)}</p>
               </div>
               <div>
@@ -387,7 +368,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       className="group flex items-start justify-between gap-6 py-5"
                     >
                       <span>
-                        <span className="block text-lg leading-snug transition-colors group-hover:text-ember">{r.title}</span>
+                        <span className="block text-base leading-snug transition-colors group-hover:text-ember">{r.title}</span>
                         <span className="mt-1 block font-mono text-[11px] uppercase tracking-wider text-dim">{r.source}</span>
                       </span>
                       <FiArrowUpRight className="mt-1 shrink-0 text-mute transition-transform group-hover:rotate-45 group-hover:text-ember" />
@@ -401,10 +382,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* ============================ MUSIC =========================== */}
         <section className="pt-32">
-          <SectionHead index="08" label={t("Music.label")} title={t("Music.title")} />
+          <SectionHead index="06" label={t("Music.label")} title={t("Music.title")} />
           <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
-              <p className="max-w-md text-xl leading-relaxed text-mute">{t("Music.body")}</p>
+              <p className="max-w-md text-base leading-relaxed text-mute sm:text-lg">{t("Music.body")}</p>
               <p className="mt-6 font-mono text-xs uppercase tracking-wider text-dim">
                 AI/ML · Full Stack · Music
               </p>
