@@ -18,11 +18,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
-          <h3 className="font-serif text-3xl leading-tight sm:text-4xl">
+          <h3 className="font-serif text-2xl font-bold uppercase leading-none tracking-[-0.02em] sm:text-3xl">
             {project.name}
-            <span className="text-dim"> · </span>
-            <span className="text-mute">{pick(project.tagline, locale)}</span>
           </h3>
+          <p className="mt-2 leading-snug text-mute">{pick(project.tagline, locale)}</p>
           <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-dim">
             {pick(project.category, locale)}
           </p>
