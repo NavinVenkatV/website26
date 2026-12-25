@@ -14,7 +14,6 @@ import {
 } from "../data/site";
 import { Reveal } from "../component/reveal";
 import { Name3D } from "../component/name-3d";
-import { HeroCanvas } from "../component/hero-canvas";
 import { HeroStage } from "../component/hero-stage";
 import { DateStamp } from "../component/date-stamp";
 import { Tilt } from "../component/tilt";
@@ -50,8 +49,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ============================ HERO ============================ */}
       <HeroStage>
         <div className="relative flex h-full flex-col px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
-        {/* Real-time 3D chrome sculpture, reflecting neon */}
-        <HeroCanvas className="absolute inset-0" />
+        {/* Neon glow (plain CSS gradients: no WebGL, nothing animating, cheap on phones) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute -right-[20%] top-[8%] aspect-square w-[85vw] max-w-[760px] rounded-full sm:-right-[6%]"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgb(255 42 79 / 0.40), rgb(255 43 214 / 0.16) 45%, rgb(122 44 255 / 0.08) 72%, transparent 100%)",
+            }}
+          />
+          <div
+            className="absolute right-[8%] top-[22%] aspect-square w-[46vw] max-w-[420px] rounded-full border border-ember/40 sm:right-[14%]"
+            style={{ transform: "rotateX(70deg) rotateZ(-18deg)" }}
+          />
+        </div>
         {/* Light rain + VHS date stamp */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="rain" />
@@ -392,7 +403,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             <iframe
               title="Spotify"
-              src="https://open.spotify.com/embed/track/22L7bfCiAkJo5xGSQgmiIO?utm_source=generator&theme=0"
+              src="https://open.spotify.com/embed/track/4rPkN1FMzQyFNP9cLUGIIB?utm_source=generator&theme=0"
               width="100%"
               height="352"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"

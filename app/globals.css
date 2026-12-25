@@ -219,16 +219,32 @@ body {
 
 /* Inverted "paper" section: white ground, black ink. Every token flips. */
 .theme-light {
-  /* blood-red phonk poster: red ground, black ink */
+  /* blood-red phonk poster: red ground, white ink */
   --color-ink: #d3102f;
   --color-ink-2: #bd0e2a;
   --color-ink-3: #a50c25;
-  --color-paper: #0a0608;
-  --color-mute: #3d050f;
-  --color-dim: #6e0a1b;
-  --color-line: rgb(10 6 8 / 0.22);
-  --color-line-2: rgb(10 6 8 / 0.4);
-  --color-ember: #0a0608;
+  /* white ink on the red */
+  --color-paper: #ffffff;
+  --color-mute: rgb(255 255 255 / 0.82);
+  --color-dim: rgb(255 255 255 / 0.62);
+  --color-line: rgb(255 255 255 / 0.28);
+  --color-line-2: rgb(255 255 255 / 0.5);
+  --color-ember: #ffffff;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Pure black & white section (footer): black ground, white ink */
+.theme-mono {
+  --color-ink: #000000;
+  --color-ink-2: #0d0d0d;
+  --color-ink-3: #1a1a1a;
+  --color-paper: #ffffff;
+  --color-mute: #a3a3a3;
+  --color-dim: #6b6b6b;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-2: rgb(255 255 255 / 0.28);
+  --color-ember: #ffffff;
   background-color: var(--color-ink);
   color: var(--color-paper);
 }

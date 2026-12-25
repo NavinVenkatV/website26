@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
 import { links, profile } from "../data/site";
 import { Reveal } from "./reveal";
+import { MusicStaff } from "./music-staff";
 
 export function Footer() {
   const t = useTranslations("Contact");
@@ -28,8 +29,11 @@ export function Footer() {
   ];
 
   return (
-    <footer id="contact" className="theme-light relative mt-32 overflow-hidden">
-      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 sm:pt-32">
+    <footer id="contact" className="theme-mono relative mt-32 overflow-hidden border-t border-line">
+      {/* Music notation: a tilted staff across the top, a fainter one behind the bottom */}
+      <MusicStaff className="pointer-events-none absolute -left-[5%] top-6 h-28 w-[110%] -rotate-2 text-paper opacity-30 sm:h-36" />
+      <MusicStaff className="pointer-events-none absolute -left-[5%] bottom-16 h-24 w-[110%] rotate-1 scale-x-[-1] text-paper opacity-[0.12] sm:h-32" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-40 sm:px-8 sm:pt-52">
         <Reveal>
           <div className="flex items-baseline justify-between border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-mute">
             <span>{t("label")}</span>
