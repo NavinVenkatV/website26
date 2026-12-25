@@ -13,10 +13,7 @@ import {
   skillGroups,
 } from "../data/site";
 import { Reveal } from "../component/reveal";
-import { Name3D } from "../component/name-3d";
-import { HeroStage } from "../component/hero-stage";
 import { DateStamp } from "../component/date-stamp";
-import { Tilt } from "../component/tilt";
 import { ProjectCard } from "../component/project-card";
 import { ProjectVisual } from "../component/project-visual";
 
@@ -47,8 +44,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <main id="top" className="relative">
       {/* ============================ HERO ============================ */}
-      <HeroStage>
-        <div className="relative flex h-full flex-col px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
+      <section className="relative overflow-hidden">
+        <div className="relative flex min-h-[100svh] flex-col px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
         {/* Neon glow (plain CSS gradients: no WebGL, nothing animating, cheap on phones) */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div
@@ -58,15 +55,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 "radial-gradient(closest-side, rgb(255 42 79 / 0.40), rgb(255 43 214 / 0.16) 45%, rgb(122 44 255 / 0.08) 72%, transparent 100%)",
             }}
           />
-          <div
-            className="absolute right-[8%] top-[22%] aspect-square w-[46vw] max-w-[420px] rounded-full border border-ember/40 sm:right-[14%]"
-            style={{ transform: "rotateX(70deg) rotateZ(-18deg)" }}
-          />
+          <div className="absolute right-[6%] top-[38%] h-[13vw] max-h-[130px] w-[46vw] max-w-[440px] -rotate-12 rounded-[50%] border border-ember/40 sm:right-[12%]" />
         </div>
-        {/* Light rain + VHS date stamp */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="rain" />
-        </div>
+        {/* VHS date stamp */}
         <div className="date-stamp pointer-events-none absolute bottom-6 right-6 text-right font-mono text-lg sm:bottom-8 sm:right-10 sm:text-xl">
           <p className="text-sm">PLAY ▶</p>
           <DateStamp />
@@ -84,7 +75,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </Reveal>
 
           <div className="flex flex-1 items-center py-10">
-            <Name3D first={profile.firstName} last={profile.lastName} still />
+            <h1 className="relative z-10 whitespace-nowrap font-serif text-[22vw] uppercase leading-[0.84] tracking-[0.01em] text-paper sm:text-[17vw] lg:text-[13rem]">
+              <span className="rgb-split block">{profile.firstName}</span>
+              <span className="neon block">
+                {profile.lastName}
+                <span>.</span>
+              </span>
+            </h1>
           </div>
 
           <div className="grid gap-8 border-t border-line pt-6 md:grid-cols-[1.3fr_1fr] md:items-end">
@@ -120,7 +117,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
         </div>
-      </HeroStage>
+      </section>
 
       {/* ========================== MARQUEE ========================== */}
       <div className="relative overflow-hidden border-y border-line py-8">
@@ -222,11 +219,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </span>
                 </div>
               </div>
-              <Tilt className="min-h-[320px]" max={6}>
                 <div className="h-[320px] sm:h-[420px]">
                   <ProjectVisual project={latest} />
                 </div>
-              </Tilt>
             </Link>
           </Reveal>
         </section>
@@ -237,9 +232,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
             {rest.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 2) * 0.1} className={i % 2 === 1 ? "md:mt-24" : ""}>
-                <Tilt>
                   <ProjectCard project={p} index={i + 1} />
-                </Tilt>
               </Reveal>
             ))}
           </div>
